@@ -144,7 +144,7 @@ const partBy = Object.fromEntries(parts.map((p) => [p.id, p]));
               {p.pads.map((pad) => <rect class="pad" x={pad.x - 7} y={pad.y - 7} width="14" height="14" />)}
               {p.kind === "conn" && [0, 1, 2, 3].map((k) => <circle class="hdr" cx={p.x - p.w / 2 + 30 + k * ((p.w - 60) / 3)} cy={p.y + p.h / 2 - (key === "wide" ? 16 : 10)} r={key === "wide" ? 6 : 4} />)}
               <text class="ref" x={p.x - p.w / 2 + (p.kind === "xtal" ? 30 : 12)} y={p.y - p.h / 2 + 20}>{p.ref}</text>
-              <text class="ttl" x={p.x - p.w / 2 + (p.kind === "xtal" ? 30 : 12)} y={p.y + (p.kind === "conn" ? 0 : 6)}>{p.title}</text>
+              <text class="ttl" x={p.x - p.w / 2 + (p.kind === "xtal" ? 30 : 12)} y={p.y + (p.kind === "conn" ? 0 : 6)} data-max={p.w - (p.kind === "xtal" ? 30 : 12) * 2}>{p.title}</text>
               <text class="sub" x={p.x - p.w / 2 + (p.kind === "xtal" ? 30 : 12)} y={p.y + (p.kind === "conn" ? 15 : 28)}>{p.sub}</text>
             </a>
           ))}
@@ -222,6 +222,19 @@ const partBy = Object.fromEntries(parts.map((p) => [p.id, p]));
     });
     stage.addEventListener("pointerleave", () => chars.forEach((c) => c.style.removeProperty("--w")));
   }
+
+  // A part title wider than its box (e.g. "THE СИНТЕЗА VISUALIZER") is scaled down to fit.
+  // Measured in the browser because the width depends on the loaded font; a hidden board
+  // measures 0 and is fitted when a resize shows it.
+  const fitTitles = () => document.querySelectorAll<SVGTextElement>(".part .ttl[data-max]").forEach((t) => {
+    t.style.removeProperty("font-size");
+    const len = t.getComputedTextLength(), max = Number(t.dataset.max);
+    if (len > max) t.style.fontSize = `${(parseFloat(getComputedStyle(t).fontSize) * max) / len}px`;
+  });
+  fitTitles();
+  document.fonts.ready.then(fitTitles);
+  let fitFrame = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitTitles); });
 
   // Probe: hovering/focusing a part lights its nets; hovering a trace names its net.
   const probeT = document.querySelector<HTMLElement>(".probe-t")!;
