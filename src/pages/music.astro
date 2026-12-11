@@ -77,7 +77,7 @@ const total = tracks.reduce((a, t) => a + (t.spec?.duration ?? 0), 0);
       <header class="head">
         <p class="eyebrow mono">Recordings · {tracks.length} tracks{total > 0 && ` · ${mmss(total)} total`}</p>
         <h1>Music</h1>
-        <p class="lede">Electronic tracks I make. Each one's structure was measured offline from the master: the trace is its energy over time, red marks are drops, shaded spans are breaks. To watch one drive a visualizer, play it on <a href="https://kostavukicevic.com/hysteresis/">the СИНТЕЗА visualizer's page</a>.</p>
+        <p class="lede">Electronic tracks I make. Each one's structure was measured offline from the master: the trace is its energy over time, red marks are drops, shaded spans are breaks. To watch one drive a visualizer, play it on <a href="https://kostavukicevic.com/synteza/">the СИНТЕЗА visualizer's page</a>.</p>
       </header>
 
       {tracks.length === 0 ? (
