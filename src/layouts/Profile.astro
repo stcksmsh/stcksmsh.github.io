@@ -36,6 +36,23 @@ const ogImage = new URL("/og.png", Astro.site);
     {fonts && <link rel="preconnect" href="https://fonts.googleapis.com" />}
     {fonts && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
     {fonts && <link rel="stylesheet" href={fonts} />}
+    {/* Archivo has no Cyrillic, so "СИНТЕЗА" fell back to a system font. This adds Cyrillic
+        glyphs to the "Archivo" family from Roboto Flex (same wght/wdth axes), self-hosted,
+        Cyrillic only. Weight and stretch match Google's Archivo faces so browsers treat all of
+        them as one family; size-adjust matches its cap height to Archivo's (0.711 vs 0.688).
+        Licence: public/fonts/roboto-flex-OFL.txt */}
+    <style is:global>
+      @font-face {
+        font-family: "Archivo";
+        font-style: normal;
+        font-weight: 400 900;
+        font-stretch: 62% 125%;
+        font-display: swap;
+        size-adjust: 96.8%;
+        src: url("/fonts/roboto-flex-cyrillic.woff2") format("woff2");
+        unicode-range: U+0301, U+0401-044F, U+0451-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+    </style>
     {import.meta.env.PROD && (
       <script
         is:inline
