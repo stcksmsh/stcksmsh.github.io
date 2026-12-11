@@ -36,18 +36,18 @@
       }
     },
     {
-      "repo": "stcksmsh/synteza",
+      "repo": "stcksmsh/BeogradPlusPlus",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
-      "website": true,
       "overrides": {
         "featured": true,
-        "order": 3
+        "order": 3,
+        "status": "shipped"
       }
     },
     {
-      "repo": "stcksmsh/Mouthpiece",
+      "repo": "stcksmsh/synteza",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
@@ -58,7 +58,7 @@
       }
     },
     {
-      "repo": "stcksmsh/deaf-composition",
+      "repo": "stcksmsh/Mouthpiece",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
@@ -69,7 +69,7 @@
       }
     },
     {
-      "repo": "stcksmsh/EmojiType",
+      "repo": "stcksmsh/deaf-composition",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
@@ -80,21 +80,22 @@
       }
     },
     {
-      "repo": "stcksmsh/Kap",
+      "repo": "stcksmsh/EmojiType",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
       "website": true,
       "overrides": {
-        "featured": false,
-        "visibility": "unlisted"
+        "featured": true,
+        "order": 7
       }
     },
     {
-      "repo": "stcksmsh/BeogradPlusPlus",
+      "repo": "stcksmsh/Kap",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
+      "website": true,
       "overrides": {
         "featured": false,
         "visibility": "unlisted"

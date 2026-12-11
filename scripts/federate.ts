@@ -49,12 +49,13 @@ const ManifestSchema = z.object({
       website: z.union([z.boolean(), z.string()]).optional(),
       // Site-side curation: wins over the project's meta.json and its
       // publication.json, so the site decides what is featured, in what
-      // order, and what is listed without pushing to every project repo.
+      // order, what is listed and how its status reads, without pushing to every project repo.
       overrides: z
         .object({
           featured: z.boolean().optional(),
           order: z.number().optional(),
           visibility: z.enum(["public", "unlisted"]).optional(),
+          status: z.enum(["active", "shipped", "archived"]).optional(),
         })
         .strict()
         .optional(),

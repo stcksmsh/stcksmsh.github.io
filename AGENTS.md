@@ -12,7 +12,7 @@ Astro (static output, MPA) + React (only for federated custom project pages), de
 
 ## Curation (manifest overrides)
 
-Each manifest entry may carry `overrides: { featured?, order?, visibility? }`. federate.ts merges them last (project `meta.json` < `publication.json` < manifest `overrides`), so the site decides what is featured, in what order, and what is listed, without pushing to every project's `io-page` branch. 2026-12-11 order: kabl, aegis, overgrown, synteza, Mouthpiece, deaf-composition, EmojiType; Kap and BeogradPlusPlus unlisted (dormant). The visualizer repo `stcksmsh/hysteresis` is now `stcksmsh/synteza` (slug stays `sinteza-viz`).
+Each manifest entry may carry `overrides: { featured?, order?, visibility?, status? }`. federate.ts merges them last (project `meta.json` < `publication.json` < manifest `overrides`), so the site decides what is featured, in what order, and what is listed, without pushing to every project's `io-page` branch. 2026-12-11 order: kabl, aegis, overgrown, BeogradPlusPlus (owner wants it featured; status shown as shipped), synteza, Mouthpiece, deaf-composition, EmojiType; Kap unlisted (dormant). The visualizer repo `stcksmsh/hysteresis` is now `stcksmsh/synteza` (slug stays `sinteza-viz`).
 
 ## Music sidecars
 
