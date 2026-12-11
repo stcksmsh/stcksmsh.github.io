@@ -3,66 +3,102 @@
   "owner": "stcksmsh",
   "projects": [
     {
-      "repo": "stcksmsh/Mouthpiece",
+      "repo": "stcksmsh/kabl",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
-      "website": true
-    },
-    {
-      "repo": "stcksmsh/deaf-composition",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true,
-      "website": true
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 0
+      }
     },
     {
       "repo": "stcksmsh/aegis",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
-      "website": true
-    },
-    {
-      "repo": "stcksmsh/EmojiType",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true,
-      "website": true
-    },
-    {
-      "repo": "stcksmsh/Kap",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true,
-      "website": true
-    },
-    {
-      "repo": "stcksmsh/BeogradPlusPlus",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true
-    },
-    {
-      "repo": "stcksmsh/hysteresis",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true,
-      "website": true
-    },
-    {
-      "repo": "stcksmsh/kabl",
-      "branch": "io-page",
-      "contentPath": "",
-      "enabled": true,
-      "website": true
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 1
+      }
     },
     {
       "repo": "stcksmsh/overgrown",
       "branch": "io-page",
       "contentPath": "",
       "enabled": true,
-      "website": true
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 2
+      }
+    },
+    {
+      "repo": "stcksmsh/synteza",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 3
+      }
+    },
+    {
+      "repo": "stcksmsh/Mouthpiece",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 4
+      }
+    },
+    {
+      "repo": "stcksmsh/deaf-composition",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 5
+      }
+    },
+    {
+      "repo": "stcksmsh/EmojiType",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "website": true,
+      "overrides": {
+        "featured": true,
+        "order": 6
+      }
+    },
+    {
+      "repo": "stcksmsh/Kap",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "website": true,
+      "overrides": {
+        "featured": false,
+        "visibility": "unlisted"
+      }
+    },
+    {
+      "repo": "stcksmsh/BeogradPlusPlus",
+      "branch": "io-page",
+      "contentPath": "",
+      "enabled": true,
+      "overrides": {
+        "featured": false,
+        "visibility": "unlisted"
+      }
     }
   ]
 }

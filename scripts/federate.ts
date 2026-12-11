@@ -47,6 +47,17 @@ const ManifestSchema = z.object({
       // Level 3 opt-in: true = read publication.json from the `website`
       // branch, a string = from that branch instead. Metadata only.
       website: z.union([z.boolean(), z.string()]).optional(),
+      // Site-side curation: wins over the project's meta.json and its
+      // publication.json, so the site decides what is featured, in what
+      // order, and what is listed without pushing to every project repo.
+      overrides: z
+        .object({
+          featured: z.boolean().optional(),
+          order: z.number().optional(),
+          visibility: z.enum(["public", "unlisted"]).optional(),
+        })
+        .strict()
+        .optional(),
     })
   ),
 });
@@ -161,7 +172,7 @@ async function main() {
     // fetchPublication never throws — a bad/missing file only warns.
     const wb = websiteBranch(p.website);
     const pub = wb ? await fetchPublication(p.repo, wb) : null;
-    const record = pub ? { ...meta, ...publicationFields(pub) } : meta;
+    const record = { ...meta, ...(pub ? publicationFields(pub) : {}), ...(p.overrides ?? {}) };
 
     // write project record as a data-collection JSON entry
     await writeFile(`${outProjects}/${meta.slug}.json`, JSON.stringify(record, null, 2));
