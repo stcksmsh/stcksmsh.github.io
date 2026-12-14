@@ -37,7 +37,7 @@ export const domains = [
 // Unknown slugs simply get no pins.
 const projectDomains: Record<string, string[]> = {
   mouthpiece: ["audio", "tools", "creative"],
-  "deaf-composition": ["audio", "creative"],
+  nonslop: ["tools", "systems"],
   aegis: ["systems", "tools"],
   emojitype: ["web", "tools"],
   kap: ["android"],
