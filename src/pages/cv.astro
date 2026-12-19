@@ -6,10 +6,8 @@ const c = await loadProfile();
 const range = (s?: string, e?: string) => [s, e].filter(Boolean).join(" – ");
 ---
 <Profile title={`CV — ${id.name}`} description={`${id.role}, ${id.employer}. Experience, education and results.`} fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap">
-  <a class="skip" href="#main">Skip to content</a>
   <div class="sheet">
     <header class="top no-print">
-      <a href="/" class="logo" aria-label="Back to homepage">KV</a>
       <button type="button" onclick="window.print()">Print / save PDF</button>
     </header>
     <main id="main">
@@ -67,10 +65,8 @@ const range = (s?: string, e?: string) => [s, e].filter(Boolean).join(" – ");
   a { color: var(--blue); }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; background: var(--ink); color: #fff; padding: 6px 10px; z-index: 9; }
   .sheet { max-width: 960px; margin: clamp(0px, 3vw, 40px) auto; background: var(--paper); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 2px solid var(--ink); }
-  .logo { background: var(--ink); color: var(--hi); font-weight: 900; padding: 2px 8px; text-decoration: none; letter-spacing: .04em; }
+  .top { display: flex; justify-content: flex-end; align-items: center; padding: 10px 20px; border-bottom: 2px solid var(--ink); }
   .top button { font: 600 13px "JetBrains Mono", monospace; background: var(--hi); border: 0; padding: 4px 10px; cursor: pointer; }
   .head { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px clamp(16px, 3vw, 28px); border-bottom: 2px solid var(--ink); }
   h1 { font-size: clamp(40px, 7vw, 72px); line-height: .95; font-weight: 900; font-variation-settings: "wdth" 62; text-transform: uppercase; margin: 0; }
@@ -103,7 +99,7 @@ const range = (s?: string, e?: string) => [s, e].filter(Boolean).join(" – ");
   @media print {
     @page { size: A4; margin: 12mm; }
     body { background: #fff; font-size: 10pt; }
-    .no-print, .skip { display: none !important; }
+    .no-print { display: none !important; }
     .sheet { margin: 0; box-shadow: none; max-width: none; }
     h2 { break-after: avoid; }
     .keep { break-inside: avoid; }

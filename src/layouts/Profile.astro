@@ -11,6 +11,15 @@ interface Props {
 }
 const { title, description, fonts, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Site header: same links and look as public/site-header.js (which project sites load).
+// Always shown on the homepage; elsewhere hidden until scroll-up, pointer at the top edge,
+// keyboard focus or the tab handle (behaviour lives in site-header.js; JS off = always shown).
+const parts = Astro.url.pathname.split("/").filter(Boolean);
+const isHome = parts.length === 0;
+const section = parts[0];
+const nav = [["projects", "Projects"], ["music", "Music"], ["devlog", "Build log"], ["cv", "CV"]];
+const parent = section === "projects" && parts.length > 1 ? { href: "/projects/", label: "Projects" } : null;
 const ogImage = new URL("/og.png", Astro.site);
 ---
 <!doctype html>
@@ -53,6 +62,33 @@ const ogImage = new URL("/og.png", Astro.site);
         unicode-range: U+0301, U+0401-044F, U+0451-045F, U+0490-0491, U+04B0-04B1, U+2116;
       }
     </style>
+    {/* Header styles: keep in step with the CSS string in public/site-header.js. */}
+    <style is:global>
+      .kvh-skip { position: absolute; left: -999px; top: 8px; z-index: 1002; background: #111; color: #fff; padding: 6px 10px; font: 600 13px/1.3 "JetBrains Mono", ui-monospace, monospace; }
+      .kvh-skip:focus { left: 16px; }
+      .kvh { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 9px clamp(12px, 3vw, 28px); background: #fdfdfb; color: #111; border-bottom: 2px solid #111; font: 400 14px/1.4 "Archivo", system-ui, sans-serif; box-sizing: border-box; }
+      .kvh * { box-sizing: border-box; }
+      .kvh-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .kvh-mark { display: inline-flex; align-items: center; gap: 10px; color: #111; text-decoration: none; font-weight: 700; white-space: nowrap; }
+      .kvh-logo { background: #111; color: #ffd400; font-weight: 900; padding: 2px 8px; letter-spacing: .04em; }
+      .kvh-back, .kvh-nav { font: 600 13px/1.4 "JetBrains Mono", ui-monospace, monospace; }
+      .kvh-back { color: #111; text-decoration: none; border: 1.5px solid #111; padding: 1px 8px; white-space: nowrap; }
+      .kvh-back:hover, .kvh-mark:hover .kvh-logo { background: #ffd400; color: #111; }
+      .kvh-nav { display: flex; gap: 4px 10px; font-weight: 400; }
+      .kvh-nav a { color: #111; text-decoration: none; padding: 2px 6px; white-space: nowrap; }
+      .kvh-nav a:hover { box-shadow: inset 0 -3px 0 #ffd400; }
+      .kvh-nav a[aria-current] { background: #ffd400; font-weight: 600; box-shadow: none; }
+      .kvh a:focus-visible, .kvh-tab:focus-visible { outline: 3px solid #0b4fb3; outline-offset: 2px; }
+      .kvh-tab { display: none; }
+      @media (max-width: 620px) { .kvh-nav { justify-content: space-between; width: 100%; } }
+      @media (max-width: 400px) { .kvh-id:has(.kvh-back) .kvh-name { display: none; } }
+      .kvh-js body { padding-top: 28px; }
+      .kvh-js [data-kvh="auto"] .kvh { position: fixed; left: 0; right: 0; transform: translateY(calc(-100% - 8px)); transition: transform .18s ease-out; box-shadow: 0 4px 0 rgb(17 17 17 / .12); }
+      .kvh-js [data-kvh="auto"][data-open] .kvh, .kvh-js [data-kvh="auto"] .kvh:focus-within { transform: none; }
+      .kvh-js [data-kvh="auto"] .kvh-tab { display: block; position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 999; height: 28px; margin: 0; border: 0; padding: 0 14px; background: #111; color: #ffd400; font: 600 12px/28px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) { .kvh { transition: none !important; } }
+      @media print { .kvh-wrap, .kvh-skip { display: none !important; } .kvh-js body { padding-top: 0; } }
+    </style>
     {import.meta.env.PROD && (
       <script
         is:inline
@@ -61,9 +97,26 @@ const ogImage = new URL("/og.png", Astro.site);
         src="https://gc.zgo.at/count.js"
       ></script>
     )}
+    {!isHome && <script is:inline>document.documentElement.classList.add("kvh-js")</script>}
+    <script is:inline src="/site-header.js" defer></script>
     <slot name="head" />
   </head>
   <body>
+    <a class="kvh-skip" href="#main">Skip to content</a>
+    <div class="kvh-wrap" data-kvh={isHome ? "always" : "auto"}>
+      <header class="kvh">
+        <div class="kvh-id">
+          <a class="kvh-mark" href="/" aria-label="Kosta Vukićević, home"><span class="kvh-logo" aria-hidden="true">KV</span><span class="kvh-name" aria-hidden="true">Kosta Vukićević</span></a>
+          {parent && <a class="kvh-back" href={parent.href}>← {parent.label}</a>}
+        </div>
+        <nav class="kvh-nav" aria-label="Site">
+          {nav.map(([slug, label]) => (
+            <a href={`/${slug}/`} aria-current={section === slug ? (parts.length > 1 ? "true" : "page") : undefined}>{label}</a>
+          ))}
+        </nav>
+      </header>
+      {!isHome && <button class="kvh-tab" type="button" aria-expanded="false" aria-label="Show site navigation">KV ▾</button>}
+    </div>
     <slot />
   </body>
 </html>

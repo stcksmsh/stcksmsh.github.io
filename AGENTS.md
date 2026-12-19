@@ -60,6 +60,7 @@ Contract (`scripts/publication.ts`, Zod): `publication.json` at the `website` br
 ## Design system notes
 
 - Datasheet family everywhere: paper/ink/yellow (`--ds-*` in `src/styles/catalogue.css`), Archivo + JetBrains Mono, 2px ink rules, numbered blocks (`.n`), badges. The glass/visualizer language of the old site is gone; don't reintroduce it on root pages.
+- Site header (2026-12-14): rendered once in `Profile.astro` (pages no longer carry their own `.top` nav or skip link). Always shown on `/`; elsewhere hidden until scroll-up, pointer at the top edge, keyboard focus or the `KV ▾` tab; JS off = always shown. Behaviour lives in `public/site-header.js`, which project sites at `/<repo>/` also load (`<script src="/site-header.js" defer>`) to get the same header in a shadow root. Keep its CSS string and links in step with `Profile.astro`.
 - `src/styles/custom-page-host.css` gives federated custom pages the legacy tokens with zero-specificity selectors; keep them zero-specificity.
 
 ## Fixed bugs worth knowing about
