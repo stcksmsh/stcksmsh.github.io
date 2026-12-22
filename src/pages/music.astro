@@ -64,7 +64,7 @@ const sc = tracks.filter((t) => t.source === "soundcloud");
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const total = tracks.reduce((a, t) => a + (t.spec?.duration ?? 0), 0);
 ---
-<Profile title={`Music — ${id.name}`} description="Electronic tracks I make: recordings with their measured structure." fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<Profile title="stcksmsh: electronic music" description="electronic tracks by stcksmsh (Kosta Vukićević), belgrade. listen on the page, with the measured tempo, energy and structure of each recording." fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap">
   <div class="sheet">
     <main id="main">
       <header class="head">

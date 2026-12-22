@@ -17,7 +17,7 @@ const statuses = ["active", "shipped", "archived"].filter((s) => parts.some((p) 
 const usedDomains = domains.filter((d) => parts.some((p) => p.domains.includes(d.id)));
 const ymd = (d?: Date) => d?.toISOString().slice(0, 10) ?? "";
 ---
-<Profile title={`Projects — ${id.name}`} description="Software I build in my own time: a catalogue of parts, by domain and status." fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<Profile title="free, open-source software by stcksmsh" description="every project by stcksmsh (Kosta Vukićević): a modular synth, encrypted usb backups, a claude code plugin, a plant watering app. free and open source." fonts="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap">
   <div class="sheet">
     <main id="main">
       <header class="head">
