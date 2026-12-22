@@ -2,6 +2,34 @@
 
 > Restart checkpoint. Update before clearing/restarting the overseer. Concise and factual. Verify against `git log` / the build before trusting it.
 
+## Goal (2026-12-22)
+Owner: "Look at the `stcksmsh-site-seo-handover.md`. You own this whole file, including the website and io-page branches of aegis, kabl, nonslop and overgrown. Start with aegis. One PR per repo. Tell me when it's live." The handover (repo root, untracked) is the spec and its texts are owner-approved letter for letter; rewording goes back to the owner. Order: aegis, kabl, site, nonslop + overgrown.
+
+## Done (2026-12-22)
+- Site #28 (nonslop wiring) merged as c20d9414, deployed. kabl #438, nonslop #201, overgrown #273, aegis #101 merged by the owner; all four live and checked (tags, og image 200, widths 1440/390/320; aegis logs a 403 only when GitHub's anonymous API limit is used up). Worktrees and branches removed.
+- Taglines (handover 4.6): aegis #102 and kabl #441 merged into `io-page`. Live on the root site since #29.
+- Site #29 (titles, sitemap, JSON-LD, footer line) merged as fd0c71d8, deployed (run 51113265261) and checked live: tags, 20 sitemap addresses 200, widths and console on 6 pages. The handover is done except the owner's Search Console steps.
+
+## In flight
+None.
+
+## Next
+Nothing queued from the handover.
+
+## Owner only
+- Google Search Console: submit https://kostavukicevic.com/sitemap.xml, request indexing on `/`, `/kabl/`, `/aegis/`. Run the Rich Results Test on `/` (only the JSON parse was checked).
+- Local checkout: decide on the deleted `.claude/skills/io-overseer/SKILL.md`, the untracked `public/demo/` and the untracked handover file.
+- `SITE_DISPATCH_TOKEN` in aegis and kabl is rejected (401 Bad credentials, 2026-12-22; kabl's runs of 2026-11-19 failed too), so `io-page` pushes there do not rebuild the root site. Needs a new fine-grained token (only stcksmsh.github.io, Actions read and write).
+- Merging PRs in the other repos: the merge guard refuses from this session (no CI on `website` PRs, slice records of another repo are not read).
+- Told, no answer: nonslop "Coming next" list partly out of date; kabl README says the tests enforce "no locking"; `/kabl/win-plugins/` points to an unpublished Windows installer.
+
+## Decisions
+- 2026-12-22 owner: `allow_no_ci = true` and merges only on "merge <n>" for this repo; new wiring PR instead of updating #22.
+- 2026-12-22 owner: the aegis page states the full-drive deletion ("never the 3 newest").
+
+## Hard-won facts
+- 2026-12-22: `nonslop:builder` starts in a worktree of this repo's main; without `.nonslop.toml` there, the guard denies every call. In an unwired repo or base branch, use a general-purpose agent pointed at `agents/builder.md` with a prepared worktree.
+
 ## Current status (verified 2026-11-21, session 8)
 
 - **Repo:** `stcksmsh/stcksmsh.github.io` (origin `git@github.com:stcksmsh/stcksmsh.github.io.git`, default `main`, deploys to GitHub Pages on push to `main`).
