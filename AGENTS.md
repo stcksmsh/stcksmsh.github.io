@@ -16,7 +16,7 @@ Each manifest entry may carry `overrides: { featured?, order?, visibility?, stat
 
 ## Local projects
 
-A project without a public repo cannot be federated: it is one Markdown file in `src/content/local-projects/` (file name = slug; frontmatter = the project fields, `repo` optional; body = the page's "About" block). `loadParts()` merges it with the federated ones, sorted by `featured` and `order`, and fails the build on a shared slug. Its U-ref comes after all federated ones, so it renumbers none. Domains go in `projectDomains` as for any project. First: `afekt`.
+A project without a public repo cannot be federated: it is one Markdown file in `src/content/local-projects/` (file name = slug; frontmatter = the project fields, `repo` optional; body = the page's "About" block). `loadParts()` merges it with the federated ones, sorted by `featured` and `order`, and fails the build on a shared slug. Its U-ref comes after all federated ones, so it renumbers none. Domains go in `projectDomains` as for any project. Markdown curls straight quotes (smartypants); where text must stay as typed, write `<p>` paragraphs. First: `afekt`.
 
 ## Music sidecars
 

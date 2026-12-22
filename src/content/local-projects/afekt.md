@@ -1,16 +1,14 @@
 ---
 title: afekt
-tagline: "A robot arm that dances to music, in simulation for now. Its movement is being developed from human dance. Work in progress."
+tagline: "A robot arm I'm trying to teach to dance. No actual arm yet, just a simulation."
 status: active
 stack: [Python, PyTorch, Rust]
 featured: true
 order: 8
 ---
 
-afekt is one robot arm that moves to music. There is no physical arm yet: everything runs in simulation, inside the motor limits a real one would have.
+<p>One arm, five joints, and it should dance to whatever song you give it. I don't have the arm, so for now it's all simulated, with motor limits so it can't cheat.</p>
 
-The goal is movement that reads as dancing, not as a machine following a beat. For that I study how people dance, and how it could carry over to a body with five joints and no face.
+<p>I take how people dance and try to get that onto something with no legs and no face. Then I watch a pile of clips without knowing which version is which, and write down what's wrong with them. Usually it's too flicky, or jittery, or it looks like a machine doing loops. A few of them actually dance though.</p>
 
-I judge it by eye. I watch clips without knowing which version made them and write down what I see. Some already look like dancing. Many still look like a machine.
-
-It grew out of [the СИНТЕЗА visualizer](https://kostavukicevic.com/synteza/). The code is private for now.
+<p>Started as part of <a href="https://kostavukicevic.com/synteza/">the СИНТЕЗА visualizer</a>, then got big enough to be its own thing. Code's private for now.</p>
