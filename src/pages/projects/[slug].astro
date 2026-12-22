@@ -22,6 +22,8 @@ export async function getStaticPaths() {
 }
 
 const { part: p, prev, next } = Astro.props;
+// A project with its own site has a product page there; this title tells the two apart.
+const title = p.url ? `${p.title}: build log and specs` : `${p.title} — ${id.name}`;
 
 const devlogs = (await getCollection("devlogs", (e) => e.data.project === p.slug && !e.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -43,7 +45,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 let n = 1;
 const fonts = `https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700${hasCustomPage ? "&family=Chakra+Petch:wght@400;500;600;700" : ""}&display=swap`;
 ---
-<Profile title={`${p.title} — ${id.name}`} description={p.tagline} fonts={fonts}>
+<Profile title={title} description={p.tagline} fonts={fonts}>
   <div class="sheet">
     <main id="main">
       <header class="head">

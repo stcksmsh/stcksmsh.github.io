@@ -57,6 +57,13 @@ Contract (`scripts/publication.ts`, Zod): `publication.json` at the `website` br
 
 `api.github.com` calls in federate.ts now send `Authorization: Bearer $GITHUB_TOKEN` when the env var is set (deploy.yml sets it).
 
+## Search metadata and account links
+
+- Footer: one line in `Profile.astro` (`stcksmsh` + GitHub, X, YouTube, SoundCloud, Instagram, Reddit, each `rel="me"`), on every page except `/cv/`, hidden in print. The home JSON-LD in `index.astro` lists the same accounts plus LinkedIn; change them together.
+- Sitemap (`sitemap.xml.ts`): fixed pages, plus `/projects/<slug>/` and the project's own `url` for listed projects only. `lastmod` comes only from build-log dates, never the build time.
+- Titles: a project with its own `url` is titled `<title>: build log and specs` on `/projects/<slug>/`, otherwise `<title> — Kosta Vukićević`. The page titles and descriptions are owner-approved texts; don't reword them without asking.
+- `og:type` is `profile` on `/` and `/cv/`, `website` elsewhere.
+
 ## Design system notes
 
 - Datasheet family everywhere: paper/ink/yellow (`--ds-*` in `src/styles/catalogue.css`), Archivo + JetBrains Mono, 2px ink rules, numbered blocks (`.n`), badges. The glass/visualizer language of the old site is gone; don't reintroduce it on root pages.
