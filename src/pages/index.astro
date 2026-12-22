@@ -200,8 +200,8 @@ const profilePage = {
         <div class="block">
           <h2 id="sel-h"><span class="n mono">4</span>Selected work</h2>
           <ol class="apps">
-            {c.projects.map((p, i) => (
-              <li data-part={`p-${p.slug}`}><span class="mono an">U{i + 2}</span><a href={p.url ?? `/projects/${p.slug}`}><b>{p.title}</b></a><span class="tag">{p.tagline}</span><span class="mono st">{p.stack.join(" · ")}</span></li>
+            {c.projects.map((p) => (
+              <li data-part={`p-${p.slug}`}><span class="mono an">{p.ref}</span><a href={p.url ?? `/projects/${p.slug}`}><b>{p.title}</b></a><span class="tag">{p.tagline}</span><span class="mono st">{p.stack.join(" · ")}</span></li>
             ))}
           </ol>
         </div>

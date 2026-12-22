@@ -1,7 +1,8 @@
 ---
-// Part datasheet: one federated project. Datasheet family on the Profile layout
+// Part datasheet: one project. Datasheet family on the Profile layout
 // (no visualizer, no player). Sections: spec table, the project's own custom hero
-// if it ships one (io-page page/ bundle, see AGENTS.md), and its build log.
+// if it ships one (io-page page/ bundle, see AGENTS.md), its page text if it is a
+// local project, and its build log.
 import { getCollection, render } from "astro:content";
 import Profile from "../../layouts/Profile.astro";
 import { identity as id, loadParts, domains } from "../../data/profile";
@@ -28,6 +29,8 @@ const title = p.url ? `${p.title}: build log and specs` : `${p.title} — ${id.n
 const devlogs = (await getCollection("devlogs", (e) => e.data.project === p.slug && !e.data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const local = (await getCollection("local-projects")).find((e) => e.slug === p.slug);
+const About = local?.body.trim() ? (await render(local)).Content : null;
 const rendered = await Promise.all(devlogs.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
 
 // Custom hero: mounted by hand below. Astro's client:* directives need a static
@@ -65,7 +68,7 @@ const fonts = `https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..12
           <dt>Status</dt><dd>{p.status}</dd>
           <dt>Stack</dt><dd class="mono">{p.stack.join(" · ")}</dd>
           {pinLabels.length > 0 && <><dt>Pins</dt><dd class="mono">{pinLabels.map((l) => <span class="pinchip"><span class="pin" aria-hidden="true"></span> {l}</span>)}</dd></>}
-          <dt>Source</dt><dd class="mono"><a href={p.repo}>{host(p.repo)}</a></dd>
+          <dt>Source</dt><dd class="mono">{p.repo ? <a href={p.repo}>{host(p.repo)}</a> : "private for now"}</dd>
           {p.demo && <><dt>Demo</dt><dd class="mono"><a href={p.demo}>{host(p.demo)}</a></dd></>}
           {p.url && <><dt>Own site</dt><dd class="mono"><a href={p.url}>{host(p.url)}</a></dd></>}
           <dt>Build log</dt><dd class="mono">{devlogs.length ? `${devlogs.length} entries, latest ${ymd(devlogs[0].data.date)}` : "none yet"}</dd>
@@ -78,6 +81,11 @@ const fonts = `https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..12
           <div class="custom-screen" style={accentStyle}>
             <div id="project-custom-root" data-slug={p.slug} data-project={JSON.stringify(project)} data-devlogs={JSON.stringify(devlogSummaries)}></div>
           </div>
+        </section>
+      )}{About && (
+        <section class="block" aria-labelledby="a-h">
+          <h2 id="a-h"><span class="n mono">{n++}</span>About</h2>
+          <div class="prose"><About /></div>
         </section>
       )}
 

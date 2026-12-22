@@ -14,6 +14,10 @@ Astro (static output, MPA) + React (only for federated custom project pages), de
 
 Each manifest entry may carry `overrides: { featured?, order?, visibility?, status? }`. federate.ts merges them last (project `meta.json` < `publication.json` < manifest `overrides`), so the site decides what is featured, in what order, and what is listed, without pushing to every project's `io-page` branch. 2026-12-11 order: kabl, aegis, overgrown, BeogradPlusPlus (owner wants it featured; status shown as shipped), synteza, Mouthpiece, deaf-composition, EmojiType; Kap unlisted (dormant). The visualizer repo `stcksmsh/hysteresis` is now `stcksmsh/synteza` (slug stays `sinteza-viz`).
 
+## Local projects
+
+A project without a public repo cannot be federated: it is one Markdown file in `src/content/local-projects/` (file name = slug; frontmatter = the project fields, `repo` optional; body = the page's "About" block). `loadParts()` merges it with the federated ones, sorted by `featured` and `order`, and fails the build on a shared slug. Its U-ref comes after all federated ones, so it renumbers none. Domains go in `projectDomains` as for any project. Markdown curls straight quotes (smartypants); where text must stay as typed, write `<p>` paragraphs. First: `afekt`.
+
 ## Music sidecars
 
 The visualizer (`sinteza-viz`, repo `stcksmsh/synteza`, formerly `hysteresis`) no longer runs on this site; it lives on its own Level 3 site at kostavukicevic.com/synteza/ (which carries its own copy of the sidecars). This site keeps `public/sidecars/*.sidecar.json` (schema 2, made by synteza's `npm run analyze` from the original WAV masters) because `/music` reads them at build time. To add a track: get its sidecar generated (needs the original WAV; ask the owner, they have the masters), copy it to `public/sidecars/<slug>.sidecar.json`, add `src/content/music/<slug>.json` with `sidecar: "/sidecars/<slug>.sidecar.json"` and `embedId: "stcksmsh/<lowercase-slug>"` (SoundCloud permalink pattern). Also copy it into synteza's `website` branch if it should play there.
