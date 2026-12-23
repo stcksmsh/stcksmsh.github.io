@@ -11,15 +11,18 @@ Owner: "Look at the `stcksmsh-site-seo-handover.md`. You own this whole file, in
 - Site #29 (titles, sitemap, JSON-LD, footer line) merged as fd0c71d8, deployed (run 51113265261) and checked live: tags, 20 sitemap addresses 200, widths and console on 6 pages. The handover is done except the owner's Search Console steps.
 
 ## In flight
-None.
+- Site `claude/afekt-page`: PR #31 at 2c46e732, owner-approved text in, verify ok, review minor (header comment in projects.astro:2 says only "federated"). Waits for the owner's "merge 31". Then live check, `nonslop slice close`.
 
 ## Next
-Nothing queued from the handover.
+1. Owner says "merge 31": merge pinned to 2c46e732c86bfc1a5d458411b6766cff41e2c0c9, watch the deploy, check `/`, `/projects/` and `/projects/afekt/` live, close the slice.
+2. On another machine the slice record does not exist and the merge guard will refuse: the owner merges #31 on GitHub, or run `slice new`, verify and review again.
+3. Then check `https://www.kostavukicevic.com` (certificate).
 
 ## Owner only
-- Google Search Console: submit https://kostavukicevic.com/sitemap.xml, request indexing on `/`, `/kabl/`, `/aegis/`. Run the Rich Results Test on `/` (only the JSON parse was checked).
+- Rich Results Test on `/` (only the JSON parse was checked). Search Console: sitemap read and indexing requested 2026-12-22; look at Indexing > Pages about 2026-12-29.
+- `https://www.kostavukicevic.com`: DNS record added 2026-12-22, http redirects; GitHub's certificate did not cover `www` yet.
 - Local checkout: decide on the deleted `.claude/skills/io-overseer/SKILL.md`, the untracked `public/demo/` and the untracked handover file.
-- `SITE_DISPATCH_TOKEN` in aegis and kabl is rejected (401 Bad credentials, 2026-12-22; kabl's runs of 2026-11-19 failed too), so `io-page` pushes there do not rebuild the root site. Needs a new fine-grained token (only stcksmsh.github.io, Actions read and write).
+- `SITE_DISPATCH_TOKEN` renewed in 8 repos on 2026-12-22; aegis, kabl, nonslop and synteza tested. It expires: renew when `notify site` fails with 401. overgrown has no notify workflow. HTTPS is enforced on every Pages repo.
 - Merging PRs in the other repos: the merge guard refuses from this session (no CI on `website` PRs, slice records of another repo are not read).
 - Told, no answer: nonslop "Coming next" list partly out of date; kabl README says the tests enforce "no locking"; `/kabl/win-plugins/` points to an unpublished Windows installer.
 
